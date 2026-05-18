@@ -80,13 +80,13 @@ h1, h2, h3, h4, h5, h6 {
   transform: scale(1.05);
 }
 
-/* Gradient Backgrounds */
+/* Gradient Backgrounds - Clean Subtle Grey Shade */
 .bg-organic-gradient {
-  background: linear-gradient(135deg, #FAF9F6 0%, #e6f0d1 100%);
+  background: linear-gradient(135deg, #FAF9F6 0%, #F1F3F5 100%);
 }
 
 .dark .bg-organic-gradient {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2a3318 100%);
+  background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
 }
 
 /* Fix for overlapping content */
@@ -184,6 +184,364 @@ section {
 
 .dark .dropdown-item:hover {
   background: rgba(167,201,87,0.1);
+}
+
+/* ==========================================
+   Premium Dark Mode Contrast Enhancements
+   ========================================== */
+
+.dark {
+  --color-black: #000000;
+  --color-dark-grey-1: #121212; /* Base alternating section background */
+  --color-dark-grey-2: #1e1e1e; /* Card, container, and elevated background */
+  --color-dark-grey-3: #2a2a2a; /* Extra elevation / hover backgrounds */
+}
+
+/* 1. Global Base Body & Solid Black Sections */
+.dark body,
+.dark .bg-charcoal,
+.dark [class*="dark:bg-charcoal"] {
+  background-color: var(--color-black) !important;
+  color: #FAF9F6 !important;
+}
+
+/* Scrollbar Track in Dark Mode */
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-black) !important;
+}
+
+/* 2. Alternating Sections (Dark Grey Layer 1) */
+/* Targets section tags that are white or cream in light mode */
+.dark section.bg-white,
+.dark section.bg-cream,
+.dark section[class*="dark:bg-[#2a2a2a]"],
+.dark section[class*="dark:bg-[#1a1a1a]"],
+.dark section[class*="dark:bg-[#222]"] {
+  background-color: var(--color-dark-grey-1) !important;
+}
+
+/* Global override for warm cream background to render as a modern subtle grey shade */
+.bg-cream {
+  background-color: #F8F9FA !important;
+}
+
+/* Premium Black-to-Grey Gradient for clean, high-contrast visual style */
+.dark .bg-organic-gradient,
+.dark section.bg-organic-gradient {
+  background: linear-gradient(135deg, var(--color-black) 0%, #181818 100%) !important;
+}
+
+/* 3. High-Contrast Cards, Drawers, & Elevated Containers (Dark Grey Layer 2) */
+/* Targets inner elements/containers/cards to make them pop over the black and dark grey backgrounds */
+/* Excludes buttons, interactive links, and inputs so they maintain their correct background contrasts */
+.dark .bg-offwhite:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark .bg-white:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark .bg-cream:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark [class*="dark:bg-charcoal"]:not(body):not(section):not(footer):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark [class*="dark:bg-[#2a2a2a]"]:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark [class*="dark:bg-[#1a1a1a]"]:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark [class*="dark:bg-[#222]"]:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger),
+.dark [class*="dark:bg-[#333]"]:not(body):not(section):not(button):not(a):not(input):not(.cart-btn-trigger) {
+  background-color: var(--color-dark-grey-2) !important;
+  border-color: #262626 !important;
+}
+
+/* Hover-zoom cards and grid elements should lift beautifully on hover */
+.dark .hover-zoom:hover,
+.dark .group:hover {
+  border-color: #383838 !important;
+}
+
+/* Glassmorphism & Dropdowns */
+.dark .glass,
+.dark .dropdown-menu {
+  background: rgba(30, 30, 30, 0.75) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 4. Elegant Form Inputs in Dark Mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: var(--color-dark-grey-1) !important;
+  border-color: #2a2a2a !important;
+  color: #FAF9F6 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #A7C957 !important;
+  box-shadow: 0 0 0 1px #A7C957 !important;
+}
+
+/* 5. Headers, Overlays, and Drawers */
+/* Sticky Navigation Header in Dark Mode */
+.dark header.glass {
+  background: rgba(0, 0, 0, 0.8) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Cart Drawer Panel */
+.dark #cart-drawer {
+  background-color: var(--color-dark-grey-1) !important;
+  border-left: 1px solid #1c1c1c !important;
+}
+
+.dark #cart-drawer .bg-gray-50,
+.dark #cart-drawer [class*="bg-gray-50"] {
+  background-color: var(--color-black) !important;
+  border-top: 1px solid #1c1c1c !important;
+}
+
+/* Mobile Nav Menu Dropdown Panel */
+.dark #mobile-menu {
+  background-color: var(--color-dark-grey-1) !important;
+  border-color: #1e1e1e !important;
+}
+
+/* Table rows in pricing and comparison */
+.dark tr.bg-gray-50,
+.dark tr[class*="dark:bg-[#222]"] {
+  background-color: var(--color-dark-grey-1) !important;
+}
+
+.dark tr.bg-gray-50\/50,
+.dark tr[class*="dark:bg-[#222]/50"] {
+  background-color: rgba(18, 18, 18, 0.5) !important;
+}
+
+/* Pure Black Footer with subtle border */
+.dark footer,
+.dark footer.bg-charcoal {
+  background-color: var(--color-black) !important;
+  border-top: 1px solid #121212 !important;
+}
+
+/* Quick utility for clean solid black background */
+.dark .bg-black-solid {
+  background-color: var(--color-black) !important;
+}
+
+/* Quick utility for clean dark grey background */
+.dark .bg-dark-grey-solid {
+  background-color: var(--color-dark-grey-1) !important;
+}
+
+/* ==========================================
+   Clickable Glass Button Premium Hover Interactions
+   ========================================== */
+
+/* Target anchors and buttons with glass class */
+a.glass,
+button.glass {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Light mode hover effect */
+a.glass:hover,
+button.glass:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 10px 25px rgba(167, 201, 87, 0.15) !important;
+  border-color: #A7C957 !important;
+  color: #A7C957 !important;
+}
+
+/* Dark mode hover effect */
+.dark a.glass:hover,
+.dark button.glass:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-color: rgba(167, 201, 87, 0.1) !important;
+  border-color: #A7C957 !important;
+  color: #A7C957 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(167, 201, 87, 0.15) !important;
+}
+
+/* Dynamic arrow sliding micro-interaction on hover */
+a.glass:hover i.fa-arrow-right,
+button.glass:hover i.fa-arrow-right,
+a.glass:hover i.fa-chevron-right,
+button.glass:hover i.fa-chevron-right {
+  transform: translateX(5px);
+}
+
+/* Dynamic arrow slide for RTL support */
+[dir="rtl"] a.glass:hover i.fa-arrow-right,
+[dir="rtl"] button.glass:hover i.fa-arrow-right,
+[dir="rtl"] a.glass:hover i.fa-chevron-right,
+[dir="rtl"] button.glass:hover i.fa-chevron-right {
+  transform: translateX(-5px);
+}
+
+/* Smooth transition for arrow icons */
+a.glass i,
+button.glass i {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ==========================================
+   Universal Button Transitions & Hover Effects
+   ========================================== */
+
+/* 1. Base smooth transition for all button-like elements */
+button,
+.btn,
+.cart-btn-trigger,
+a[class*="px-6 py-2"],
+a[class*="px-8 py-3"],
+a[class*="px-8 py-4"],
+a[class*="px-10 py-4"],
+a[class*="rounded-full"],
+a[class*="rounded-xl"],
+a[class*="rounded-2xl"],
+a[class*="rounded-3xl"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 2. Global Hover for Matcha Green Buttons (bg-matcha) */
+button.bg-matcha:hover,
+a[class*="bg-matcha"]:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  background-color: #88a846 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px rgba(167, 201, 87, 0.3) !important;
+}
+
+/* 3. Global Hover for Solid White/Offwhite Buttons (bg-white, dark:bg-white) */
+button.bg-white:hover,
+button[class*="dark:bg-white"]:hover,
+a.bg-white:hover,
+a[class*="dark:bg-white"]:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  background-color: #A7C957 !important;
+  color: #ffffff !important;
+  border-color: #A7C957 !important;
+  box-shadow: 0 10px 20px rgba(167, 201, 87, 0.25) !important;
+}
+
+/* 4. Global Hover for Dark Charcoal Buttons (bg-charcoal, dark:bg-charcoal) */
+button.bg-charcoal:hover,
+button[class*="dark:bg-charcoal"]:hover,
+a.bg-charcoal:hover,
+a[class*="dark:bg-charcoal"]:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  background-color: #A7C957 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px rgba(167, 201, 87, 0.3) !important;
+}
+
+/* 5. Global Hover for Bordered/Outline Buttons (border-matcha, border-gray) */
+button[class*="border-"]:hover,
+a[class*="border-"]:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 10px 20px rgba(167, 201, 87, 0.15) !important;
+}
+
+/* 6. Active state press micro-animation */
+button:active,
+a.btn:active,
+a[class*="px-"]:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* ==========================================
+   Universal Card Text Alignment & RTL Support
+   ========================================== */
+
+/* Ensure all card elements (rounded containers) default to standard start alignment */
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-\[2rem\],
+.rounded-\[3rem\] {
+  text-align: start; /* Automatically aligns to left in LTR and right in RTL */
+}
+
+/* Keep explicitly centered text components centered */
+.text-center,
+.text-center * {
+  text-align: center !important;
+}
+
+/* RTL (Right-to-Left) Global Alignment Overrides */
+[dir="rtl"] body {
+  text-align: right !important;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] li,
+[dir="rtl"] input,
+[dir="rtl"] textarea {
+  text-align: right !important;
+}
+
+/* Exclude centered elements from global right-align in RTL */
+[dir="rtl"] .text-center,
+[dir="rtl"] .text-center *,
+[dir="rtl"] .mx-auto,
+[dir="rtl"] .mx-auto * {
+  text-align: center !important;
+}
+
+/* Flip standard Tailwind left/right alignment utility overrides for RTL */
+[dir="rtl"] .text-left {
+  text-align: right !important;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left !important;
+}
+
+/* Flip asymmetrical spacing offsets in RTL mode to prevent layout breaks */
+[dir="rtl"] .ml-1 { margin-right: 0.25rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-2 { margin-right: 0.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-3 { margin-right: 0.75rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-4 { margin-right: 1rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-6 { margin-right: 1.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-8 { margin-right: 2rem !important; margin-left: 0 !important; }
+
+[dir="rtl"] .mr-1 { margin-left: 0.25rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-2 { margin-left: 0.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-3 { margin-left: 0.75rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-4 { margin-left: 1rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-6 { margin-left: 1.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-8 { margin-left: 2rem !important; margin-right: 0 !important; }
+
+/* Negative margin offsets (e.g. contact sections) */
+@media (min-width: 1024px) {
+  [dir="rtl"] .lg\:-ml-8 {
+    margin-right: -2rem !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* Flip directional icons on toggle */
+[dir="rtl"] i.ml-1, 
+[dir="rtl"] i.ml-2,
+[dir="rtl"] i.fa-arrow-right,
+[dir="rtl"] i.fa-chevron-right {
+  transform: scaleX(-1) !important;
+}
+
+[dir="rtl"] i.mr-1, 
+[dir="rtl"] i.mr-2,
+[dir="rtl"] i.fa-arrow-left,
+[dir="rtl"] i.fa-chevron-left {
+  transform: scaleX(-1) !important;
 }
 
 
