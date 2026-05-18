@@ -503,12 +503,12 @@ a[class*="px-"]:active {
    ========================================== */
 
 /* Ensure all card elements (rounded containers) default to standard start alignment */
-.rounded-lg,
-.rounded-xl,
-.rounded-2xl,
-.rounded-3xl,
-.rounded-\[2rem\],
-.rounded-\[3rem\] {
+.rounded-lg:not(button):not(input):not(select):not(textarea):not(.btn),
+.rounded-xl:not(button):not(input):not(select):not(textarea):not(.btn),
+.rounded-2xl:not(button):not(input):not(select):not(textarea):not(.btn),
+.rounded-3xl:not(button):not(input):not(select):not(textarea):not(.btn),
+.rounded-\[2rem\]:not(button):not(input):not(select):not(textarea):not(.btn),
+.rounded-\[3rem\]:not(button):not(input):not(select):not(textarea):not(.btn) {
   text-align: start; /* Automatically aligns to left in LTR and right in RTL */
 }
 
