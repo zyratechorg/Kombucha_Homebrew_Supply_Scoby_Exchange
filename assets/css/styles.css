@@ -73,11 +73,59 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hover-zoom {
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative;
+  will-change: transform, box-shadow;
 }
 
 .hover-zoom:hover {
-  transform: scale(1.05);
+  transform: translateY(-8px) scale(1.015) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(167, 201, 87, 0.04) !important;
+  border-color: rgba(167, 201, 87, 0.35) !important;
+}
+
+.dark .hover-zoom:hover {
+  transform: translateY(-8px) scale(1.015) !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45), 0 0 20px rgba(167, 201, 87, 0.12) !important;
+  border-color: rgba(167, 201, 87, 0.45) !important;
+  background-color: var(--color-dark-grey-3) !important;
+}
+
+/* Featured / Accent borders hover adjustments */
+.hover-zoom.border-matcha:hover,
+.hover-zoom.border-2.border-matcha:hover {
+  border-color: #A7C957 !important;
+  box-shadow: 0 20px 40px rgba(167, 201, 87, 0.12) !important;
+}
+
+.dark .hover-zoom.border-matcha:hover,
+.dark .hover-zoom.border-2.border-matcha:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 25px rgba(167, 201, 87, 0.2) !important;
+}
+
+/* Micro-interactions inside hover-zoom cards */
+.hover-zoom img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hover-zoom:hover img {
+  transform: scale(1.04) !important;
+}
+
+.hover-zoom i {
+  transition: transform 0.4s ease !important;
+}
+
+.hover-zoom:hover i.fa-quote-left {
+  transform: scale(1.15) rotate(-5deg) !important;
+  color: rgba(167, 201, 87, 0.35) !important;
+}
+
+.hover-zoom:hover i:not(.fa-quote-left) {
+  transform: scale(1.1) rotate(5deg) !important;
 }
 
 /* Gradient Backgrounds - Clean Subtle Grey Shade */
