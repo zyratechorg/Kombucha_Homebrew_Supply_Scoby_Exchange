@@ -535,6 +535,7 @@ a[class*="px-"]:active {
 [dir="rtl"] input,
 [dir="rtl"] textarea {
   text-align: right !important;
+  direction: ltr !important;
 }
 
 /* Exclude centered elements from global right-align in RTL */
@@ -603,6 +604,25 @@ a[class*="px-"]:active {
   [dir="rtl"] .md\:pl-0 { padding-right: 0 !important; }
   [dir="rtl"] .md\:pl-12 { padding-right: 3rem !important; padding-left: 0 !important; }
   [dir="rtl"] .md\:pr-12 { padding-left: 3rem !important; padding-right: 0 !important; }
+}
+
+/* Fix timeline line and dots in RTL mode on mobile view */
+@media (max-width: 767px) {
+  [dir="rtl"] #timeline .absolute.left-4 {
+    left: auto !important;
+    right: 1rem !important;
+  }
+  [dir="rtl"] #timeline .absolute.left-4.rounded-full {
+    transform: translateX(50%) !important;
+  }
+
+  [dir="rtl"] .absolute.left-8 {
+    left: auto !important;
+    right: 2rem !important;
+  }
+  [dir="rtl"] .absolute.left-8.rounded-full {
+    transform: translateX(50%) !important;
+  }
 }
 
 
